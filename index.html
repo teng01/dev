@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>圣诞快乐</title>
+    <meta
+      name="description"
+      content="一个可直接打开的圣诞快乐祝福页面：雪花、灯串、圣诞树与温暖祝福。"
+    />
+    <style>
+      :root {
+        --bg0: #070a12;
+        --bg1: #0b1631;
+        --card: rgba(16, 24, 40, 0.55);
+        --card2: rgba(16, 24, 40, 0.78);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.70);
+        --border: rgba(255, 255, 255, 0.12);
+        --shadow: rgba(0, 0, 0, 0.35);
+        --gold: #ffd37a;
+        --green: #2ee59d;
+        --red: #ff4d5f;
+        --blue: #6aa8ff;
+        --purple: #9b7bff;
+      }
+
+      * { box-sizing: border-box; }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+        color: var(--text);
+        background: radial-gradient(1200px 800px at 20% 10%, #1b2b6a 0%, rgba(27, 43, 106, 0) 60%),
+          radial-gradient(1000px 700px at 70% 20%, rgba(155, 123, 255, 0.35) 0%, rgba(155, 123, 255, 0) 55%),
+          radial-gradient(1000px 600px at 50% 110%, rgba(46, 229, 157, 0.18) 0%, rgba(46, 229, 157, 0) 60%),
+          linear-gradient(180deg, var(--bg1), var(--bg0));
+        overflow-x: hidden;
+      }
+
+      .sky {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      #snow {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .stars {
+        position: absolute;
+        inset: -20%;
+        background:
+          radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.85) 50%, transparent 55%),
+          radial-gradient(1px 1px at 35% 60%, rgba(255,255,255,0.75) 50%, transparent 55%),
+          radial-gradient(1px 1px at 60% 30%, rgba(255,255,255,0.65) 50%, transparent 55%),
+          radial-gradient(1px 1px at 80% 75%, rgba(255,255,255,0.70) 50%, transparent 55%),
+          radial-gradient(1px 1px at 25% 85%, rgba(255,255,255,0.60) 50%, transparent 55%),
+          radial-gradient(1px 1px at 55% 90%, rgba(255,255,255,0.60) 50%, transparent 55%);
+        opacity: 0.55;
+        filter: drop-shadow(0 0 10px rgba(255,255,255,0.15));
+        animation: starDrift 24s linear infinite;
+      }
+
+      @keyframes starDrift {
+        from { transform: translate3d(0, 0, 0); }
+        to   { transform: translate3d(0, 4%, 0); }
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        min-height: 100%;
+        display: grid;
+        place-items: center;
+        padding: clamp(18px, 4vw, 44px);
+      }
+
+      .card {
+        width: min(980px, 100%);
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, var(--card), var(--card2));
+        border-radius: 22px;
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.10);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background:
+          radial-gradient(700px 260px at 50% -20%, rgba(255, 211, 122, 0.25), rgba(255, 211, 122, 0)),
+          radial-gradient(600px 280px at 15% 20%, rgba(106, 168, 255, 0.18), rgba(106, 168, 255, 0)),
+          radial-gradient(600px 280px at 85% 20%, rgba(255, 77, 95, 0.18), rgba(255, 77, 95, 0));
+        filter: blur(2px);
+        pointer-events: none;
+      }
+
+      header {
+        padding: clamp(18px, 3vw, 28px) clamp(18px, 4vw, 34px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+        position: relative;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        user-select: none;
+      }
+
+      .badge {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0) 55%),
+          linear-gradient(135deg, rgba(255, 77, 95, 0.85), rgba(155, 123, 255, 0.85));
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+        display: grid;
+        place-items: center;
+      }
+
+      .badge svg { filter: drop-shadow(0 8px 20px rgba(0,0,0,0.35)); }
+
+      .brand h1 {
+        margin: 0;
+        font-size: clamp(20px, 2.4vw, 28px);
+        letter-spacing: 0.5px;
+      }
+
+      .brand p {
+        margin: 2px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .actions {
+        display: inline-flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      button {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-weight: 650;
+        letter-spacing: 0.2px;
+        cursor: pointer;
+        transition: transform 120ms ease, background 200ms ease, border-color 200ms ease;
+        backdrop-filter: blur(10px);
+      }
+
+      button:hover {
+        background: rgba(255, 255, 255, 0.10);
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+
+      button:active { transform: translateY(1px); }
+      button:focus-visible { outline: 2px solid rgba(255, 211, 122, 0.8); outline-offset: 2px; }
+
+      .primary {
+        background: linear-gradient(135deg, rgba(46, 229, 157, 0.92), rgba(106, 168, 255, 0.92));
+        border-color: rgba(255, 255, 255, 0.22);
+        color: rgba(8, 12, 22, 0.95);
+      }
+
+      .primary:hover {
+        background: linear-gradient(135deg, rgba(46, 229, 157, 1), rgba(106, 168, 255, 1));
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: clamp(16px, 3vw, 28px);
+        padding: clamp(18px, 4vw, 34px);
+        position: relative;
+      }
+
+      @media (max-width: 860px) {
+        main { grid-template-columns: 1fr; }
+      }
+
+      .message {
+        padding: 18px 18px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        border-radius: 18px;
+        background: rgba(0, 0, 0, 0.20);
+        box-shadow: 0 16px 50px rgba(0,0,0,0.28);
+      }
+
+      .message h2 {
+        margin: 0;
+        font-size: clamp(26px, 3.8vw, 44px);
+        line-height: 1.08;
+      }
+
+      .shine {
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.92), rgba(255, 211, 122, 0.95), rgba(155, 123, 255, 0.95));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 18px 40px rgba(0,0,0,0.35));
+      }
+
+      .message .sub {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .chip {
+        padding: 9px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 13px;
+        letter-spacing: 0.2px;
+        user-select: none;
+      }
+
+      .chip b { color: rgba(255,255,255,0.94); }
+
+      .panel {
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        border-radius: 18px;
+        background: rgba(0, 0, 0, 0.20);
+        overflow: hidden;
+        box-shadow: 0 16px 50px rgba(0,0,0,0.28);
+      }
+
+      .panel-top {
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      }
+
+      .panel-top .meta {
+        display: grid;
+        gap: 2px;
+      }
+
+      .panel-top .meta .t {
+        font-weight: 750;
+        letter-spacing: 0.2px;
+      }
+
+      .panel-top .meta .d {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .tree-wrap {
+        padding: 12px 12px 18px;
+      }
+
+      .tree {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .lights {
+        position: relative;
+        height: 34px;
+        margin: 0 0 10px;
+        filter: drop-shadow(0 12px 26px rgba(0,0,0,0.35));
+      }
+
+      .wire {
+        position: absolute;
+        left: 5%;
+        right: 5%;
+        top: 50%;
+        height: 2px;
+        transform: translateY(-50%);
+        background: linear-gradient(90deg, rgba(255,255,255,0.15), rgba(255,255,255,0.35), rgba(255,255,255,0.15));
+        border-radius: 999px;
+        opacity: 0.9;
+      }
+
+      .bulbs {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        align-items: center;
+        padding: 0 4%;
+      }
+
+      .bulb {
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 0 0 rgba(0,0,0,0);
+        opacity: 0.85;
+        transform: translateY(calc(-2px + (var(--offset) * 1px)));
+        transition: opacity 240ms ease, box-shadow 240ms ease, background 240ms ease;
+      }
+
+      .lit .bulb {
+        opacity: 1;
+        box-shadow: 0 0 18px rgba(255, 211, 122, 0.35), 0 0 42px rgba(155, 123, 255, 0.25);
+        animation: twinkle 1.9s ease-in-out infinite;
+      }
+
+      .lit .bulb:nth-child(4n + 1) { background: rgba(255, 77, 95, 0.95); }
+      .lit .bulb:nth-child(4n + 2) { background: rgba(46, 229, 157, 0.95); }
+      .lit .bulb:nth-child(4n + 3) { background: rgba(106, 168, 255, 0.95); }
+      .lit .bulb:nth-child(4n + 4) { background: rgba(255, 211, 122, 0.95); }
+
+      @keyframes twinkle {
+        0%, 100% { transform: translateY(calc(-2px + (var(--offset) * 1px))) scale(1); filter: saturate(1); }
+        50% { transform: translateY(calc(-2px + (var(--offset) * 1px))) scale(1.08); filter: saturate(1.2); }
+      }
+
+      footer {
+        padding: 14px clamp(18px, 4vw, 34px) 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 12.5px;
+        border-top: 1px solid rgba(255, 255, 255, 0.10);
+      }
+
+      a {
+        color: rgba(255, 211, 122, 0.95);
+        text-decoration: none;
+      }
+      a:hover { text-decoration: underline; }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+
+      /* 减少动态效果时：关闭雪花与闪烁 */
+      @media (prefers-reduced-motion: reduce) {
+        .stars { animation: none; }
+        .lit .bulb { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <canvas id="snow"></canvas>
+      <div class="stars"></div>
+    </div>
+
+    <div class="wrap">
+      <article class="card" id="card">
+        <header>
+          <div class="brand">
+            <div class="badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2l2.2 5.6L20 8l-4.4 3.8L17 18l-5-3.2L7 18l1.4-6.2L4 8l5.8-.4L12 2z"
+                  fill="rgba(255,255,255,0.92)"
+                />
+              </svg>
+            </div>
+            <div>
+              <h1>圣诞快乐</h1>
+              <p id="subtitle">愿你平安喜乐，心想事成</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="toggleLights" class="primary">点亮灯串</button>
+            <button type="button" id="copyBlessing">复制祝福</button>
+          </div>
+        </header>
+
+        <main>
+          <section class="message" aria-label="祝福">
+            <h2 class="shine" id="headline">Merry Christmas!</h2>
+            <p class="sub" id="blessing">
+              愿你在这个温柔的冬日里，收获热气腾腾的幸福；在新的岁月里，被爱与希望照亮。
+            </p>
+
+            <ul class="chips" aria-label="小心愿">
+              <li class="chip"><b>平安</b> 常在</li>
+              <li class="chip"><b>好运</b> 连连</li>
+              <li class="chip"><b>健康</b> 满格</li>
+              <li class="chip"><b>灵感</b> 不断</li>
+              <li class="chip"><b>生活</b> 发光</li>
+            </ul>
+          </section>
+
+          <aside class="panel" aria-label="圣诞树">
+            <div class="panel-top">
+              <div class="meta">
+                <div class="t">今天也要闪闪发光</div>
+                <div class="d" id="today"></div>
+              </div>
+              <span id="status" class="chip" aria-live="polite">灯串：未点亮</span>
+            </div>
+            <div class="tree-wrap">
+              <div class="lights" id="lights" aria-hidden="true">
+                <div class="wire"></div>
+                <div class="bulbs" id="bulbs"></div>
+              </div>
+
+              <!-- 简洁 SVG 圣诞树（无需图片资源） -->
+              <svg class="tree" viewBox="0 0 520 520" role="img" aria-label="圣诞树插画">
+                <defs>
+                  <linearGradient id="gTree" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#2ee59d" stop-opacity="0.95" />
+                    <stop offset="0.6" stop-color="#1dbb7c" stop-opacity="0.98" />
+                    <stop offset="1" stop-color="#0f7a52" stop-opacity="0.98" />
+                  </linearGradient>
+                  <linearGradient id="gStar" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#ffe7a8" />
+                    <stop offset="1" stop-color="#ffd37a" />
+                  </linearGradient>
+                  <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="6" result="b" />
+                    <feColorMatrix
+                      in="b"
+                      type="matrix"
+                      values="
+                        1 0 0 0 0
+                        0 1 0 0 0
+                        0 0 1 0 0
+                        0 0 0 0.7 0"
+                      result="c"
+                    />
+                    <feMerge>
+                      <feMergeNode in="c" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <g filter="url(#glow)">
+                  <path
+                    d="M260 40l18 46 50 4-38 32 12 49-42-26-42 26 12-49-38-32 50-4 18-46z"
+                    fill="url(#gStar)"
+                    opacity="0.98"
+                  />
+                </g>
+
+                <path
+                  d="M260 86
+                    C220 120, 190 160, 170 200
+                    C210 190, 240 190, 260 190
+                    C230 230, 205 270, 190 310
+                    C225 300, 250 300, 260 300
+                    C230 340, 210 380, 200 420
+                    C260 400, 320 400, 380 420
+                    C370 380, 350 340, 320 300
+                    C330 300, 355 300, 390 310
+                    C375 270, 350 230, 320 190
+                    C340 190, 370 190, 410 200
+                    C390 160, 360 120, 320 86
+                    C302 96, 280 102, 260 102
+                    C240 102, 218 96, 200 86
+                    Z"
+                  fill="url(#gTree)"
+                  opacity="0.98"
+                />
+
+                <path
+                  d="M235 420h50v48c0 14-11 26-25 26s-25-12-25-26v-48z"
+                  fill="rgba(255, 211, 122, 0.75)"
+                />
+                <path
+                  d="M232 420h56v16h-56z"
+                  fill="rgba(255, 211, 122, 0.55)"
+                />
+
+                <!-- 装饰球（会随“点亮灯串”略微增强） -->
+                <g id="ornaments">
+                  <circle cx="210" cy="210" r="10" fill="rgba(255,77,95,0.92)" />
+                  <circle cx="300" cy="205" r="8" fill="rgba(106,168,255,0.92)" />
+                  <circle cx="260" cy="260" r="10" fill="rgba(255,211,122,0.92)" />
+                  <circle cx="215" cy="315" r="9" fill="rgba(155,123,255,0.92)" />
+                  <circle cx="308" cy="318" r="9" fill="rgba(46,229,157,0.92)" />
+                  <circle cx="260" cy="360" r="10" fill="rgba(106,168,255,0.92)" />
+                </g>
+              </svg>
+              <p class="sr-only" id="a11yHint">
+                提示：可使用“点亮灯串”按钮开启/关闭装饰灯效果。
+              </p>
+            </div>
+          </aside>
+        </main>
+
+        <footer>
+          <span>🎄 祝你度过一个温暖的圣诞节</span>
+          <span>本页为纯静态文件，可离线打开</span>
+        </footer>
+      </article>
+    </div>
+
+    <script>
+      (function () {
+        const $ = (s) => document.querySelector(s);
+        const bulbsEl = $("#bulbs");
+        const lightsEl = $("#lights");
+        const statusEl = $("#status");
+        const subtitleEl = $("#subtitle");
+        const todayEl = $("#today");
+        const headlineEl = $("#headline");
+        const blessingEl = $("#blessing");
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // 生成灯泡
+        const bulbOffsets = [2, -1, 3, -2, 1, -1, 2, -2, 1, -1];
+        for (let i = 0; i < 10; i++) {
+          const b = document.createElement("div");
+          b.className = "bulb";
+          b.style.setProperty("--offset", String(bulbOffsets[i] ?? 0));
+          bulbsEl.appendChild(b);
+        }
+
+        // 设置日期（本地化）
+        try {
+          const now = new Date();
+          const fmt = new Intl.DateTimeFormat("zh-CN", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            weekday: "long",
+          });
+          todayEl.textContent = fmt.format(now);
+        } catch {
+          todayEl.textContent = "";
+        }
+
+        // 小彩蛋：12/25 显示更“圣诞”的副标题
+        const now = new Date();
+        const isXmas = now.getMonth() === 11 && now.getDate() === 25;
+        if (isXmas) subtitleEl.textContent = "今天是圣诞节：愿你被偏爱与温柔包围";
+
+        // 交互：点亮灯串
+        let lit = false;
+        function setLit(next) {
+          lit = next;
+          lightsEl.classList.toggle("lit", lit);
+          statusEl.textContent = lit ? "灯串：已点亮" : "灯串：未点亮";
+          headlineEl.textContent = lit ? "圣诞快乐！" : "Merry Christmas!";
+        }
+
+        $("#toggleLights").addEventListener("click", () => setLit(!lit));
+
+        // 复制祝福
+        $("#copyBlessing").addEventListener("click", async () => {
+          const text =
+            "圣诞快乐！愿你平安喜乐，心想事成。愿你在这个温柔的冬日里，收获热气腾腾的幸福；在新的岁月里，被爱与希望照亮。";
+          try {
+            await navigator.clipboard.writeText(text);
+            statusEl.textContent = "已复制祝福 🎁";
+            setTimeout(() => (statusEl.textContent = lit ? "灯串：已点亮" : "灯串：未点亮"), 1200);
+          } catch {
+            // 兼容降级：选中并提示（不弹窗，避免打断体验）
+            blessingEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            statusEl.textContent = "复制失败：请手动选择文字";
+            setTimeout(() => (statusEl.textContent = lit ? "灯串：已点亮" : "灯串：未点亮"), 1600);
+          }
+        });
+
+        // 默认点亮一次（更有节日氛围）
+        setTimeout(() => setLit(true), 380);
+
+        // 雪花（canvas）
+        const canvas = $("#snow");
+        const ctx = canvas.getContext("2d", { alpha: true });
+        let w = 0, h = 0, dpr = 1;
+        let rafId = 0;
+        const flakes = [];
+
+        function resize() {
+          dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+          w = canvas.clientWidth;
+          h = canvas.clientHeight;
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function rand(min, max) {
+          return Math.random() * (max - min) + min;
+        }
+
+        function seed(n) {
+          flakes.length = 0;
+          const count = Math.min(160, Math.max(40, n));
+          for (let i = 0; i < count; i++) {
+            flakes.push({
+              x: rand(0, w),
+              y: rand(0, h),
+              r: rand(0.7, 2.6),
+              vx: rand(-0.35, 0.35),
+              vy: rand(0.45, 1.35),
+              a: rand(0.25, 0.85),
+              wobble: rand(0, Math.PI * 2),
+              wobbleSpeed: rand(0.004, 0.012),
+            });
+          }
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+          for (const f of flakes) {
+            f.wobble += f.wobbleSpeed;
+            f.x += f.vx + Math.sin(f.wobble) * 0.25;
+            f.y += f.vy;
+
+            if (f.y > h + 10) {
+              f.y = -10;
+              f.x = rand(0, w);
+            }
+            if (f.x < -10) f.x = w + 10;
+            if (f.x > w + 10) f.x = -10;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+            ctx.fill();
+          }
+          rafId = requestAnimationFrame(draw);
+        }
+
+        function startSnow() {
+          if (prefersReducedMotion) return;
+          resize();
+          seed(Math.floor((w * h) / 18000));
+          cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(draw);
+        }
+
+        function stopSnow() {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+          ctx.clearRect(0, 0, w, h);
+        }
+
+        const onResize = () => {
+          if (prefersReducedMotion) return;
+          resize();
+          seed(Math.floor((w * h) / 18000));
+        };
+
+        window.addEventListener("resize", onResize, { passive: true });
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) stopSnow();
+          else startSnow();
+        });
+
+        startSnow();
+      })();
+    </script>
+  </body>
+</html>
