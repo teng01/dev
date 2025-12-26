@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Happy Friday · 周五快乐</title>
+    <meta name="description" content="一个轻量、好看的 Happy Friday 页面：周五快乐，周末更快乐。" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      :root {
+        --bg0: #070a12;
+        --bg1: #0b1330;
+        --card: rgba(255, 255, 255, 0.06);
+        --card2: rgba(255, 255, 255, 0.09);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.66);
+        --soft: rgba(255, 255, 255, 0.12);
+        --shadow: rgba(0, 0, 0, 0.45);
+        --accent: #7c3aed;
+        --accent2: #06b6d4;
+        --ok: #22c55e;
+        --warn: #f59e0b;
+        --danger: #ef4444;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+          "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background: radial-gradient(1200px 700px at 15% 10%, rgba(124, 58, 237, 0.35), transparent 60%),
+          radial-gradient(900px 700px at 90% 30%, rgba(6, 182, 212, 0.26), transparent 55%),
+          radial-gradient(1000px 800px at 55% 85%, rgba(34, 197, 94, 0.18), transparent 55%),
+          linear-gradient(180deg, var(--bg0), var(--bg1));
+        overflow-x: hidden;
+      }
+
+      .noise {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.06;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+        mix-blend-mode: overlay;
+      }
+
+      .wrap {
+        min-height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 48px 18px;
+      }
+
+      .card {
+        width: min(980px, 100%);
+        border-radius: 24px;
+        background: linear-gradient(180deg, var(--card), rgba(255, 255, 255, 0.03));
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 24px 80px var(--shadow);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background: radial-gradient(500px 240px at 20% 0%, rgba(124, 58, 237, 0.22), transparent 60%),
+          radial-gradient(460px 260px at 80% 40%, rgba(6, 182, 212, 0.18), transparent 55%),
+          radial-gradient(520px 340px at 55% 110%, rgba(34, 197, 94, 0.12), transparent 55%);
+        filter: blur(8px);
+        opacity: 0.9;
+        pointer-events: none;
+      }
+
+      .card-inner {
+        position: relative;
+        padding: 28px 26px 24px 26px;
+      }
+
+      header {
+        display: grid;
+        gap: 10px;
+        padding: 6px 0 10px 0;
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        letter-spacing: 0.4px;
+        font-size: 14px;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.16);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(32px, 4vw, 52px);
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+      }
+
+      .sub {
+        margin: 0;
+        font-size: 16px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .panel {
+        background: linear-gradient(180deg, var(--card2), rgba(255, 255, 255, 0.02));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      .panel h2 {
+        margin: 0 0 12px 0;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.74);
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .stat {
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(0, 0, 0, 0.14);
+        padding: 12px 12px 10px 12px;
+      }
+
+      .stat .label {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .stat .value {
+        margin-top: 4px;
+        font-size: 16px;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 999px;
+        padding: 8px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(0, 0, 0, 0.18);
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 12px;
+      }
+
+      .badge strong {
+        font-weight: 700;
+      }
+
+      .ctaRow {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+
+      button {
+        appearance: none;
+        border: 0;
+        border-radius: 14px;
+        padding: 10px 12px;
+        font-weight: 650;
+        color: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        cursor: pointer;
+        transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+
+      button:active {
+        transform: translateY(0px);
+      }
+
+      .primary {
+        background: linear-gradient(90deg, rgba(124, 58, 237, 0.9), rgba(6, 182, 212, 0.85));
+        border-color: rgba(255, 255, 255, 0.24);
+      }
+
+      .primary:hover {
+        background: linear-gradient(90deg, rgba(124, 58, 237, 0.98), rgba(6, 182, 212, 0.92));
+      }
+
+      .ghost {
+        background: rgba(0, 0, 0, 0.16);
+      }
+
+      .message {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.7;
+        letter-spacing: 0.01em;
+      }
+
+      .messageBox {
+        display: grid;
+        gap: 12px;
+      }
+
+      .divider {
+        height: 1px;
+        background: rgba(255, 255, 255, 0.12);
+        margin: 14px 0;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 12px;
+        margin-top: 16px;
+      }
+
+      a {
+        color: rgba(255, 255, 255, 0.78);
+        text-decoration: none;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.28);
+      }
+
+      a:hover {
+        color: rgba(255, 255, 255, 0.92);
+        border-bottom-color: rgba(255, 255, 255, 0.6);
+      }
+
+      .confetti {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 50;
+      }
+
+      .piece {
+        position: absolute;
+        top: -12px;
+        width: var(--w);
+        height: var(--h);
+        left: var(--x);
+        background: var(--c);
+        border-radius: 4px;
+        opacity: 0.95;
+        transform: translateY(-10px) rotate(var(--r));
+        animation: fall var(--t) linear forwards;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(calc(100vh + 40px)) rotate(calc(var(--r) + 540deg));
+          opacity: 0.95;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .piece {
+          animation: none;
+          display: none;
+        }
+        button,
+        button:hover,
+        button:active {
+          transition: none;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+    <main class="wrap">
+      <section class="card" aria-label="Happy Friday 页面">
+        <div class="card-inner">
+          <header>
+            <div class="kicker"><span class="dot" aria-hidden="true"></span>轻量 · 好看 · 可互动</div>
+            <h1>Happy Friday · 周五快乐</h1>
+            <p class="sub" id="subtitle">
+              把今天过成值得期待的周五：下班准时，心情开阔，周末快乐从此刻开始。
+            </p>
+          </header>
+
+          <div class="grid">
+            <div class="panel">
+              <h2>今日状态</h2>
+
+              <div class="stats" role="list">
+                <div class="stat" role="listitem">
+                  <div class="label">星期</div>
+                  <div class="value" id="weekday">—</div>
+                </div>
+                <div class="stat" role="listitem">
+                  <div class="label">本地时间</div>
+                  <div class="value" id="time">—</div>
+                </div>
+              </div>
+
+              <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap">
+                <div class="badge" id="fridayBadge">
+                  <strong id="badgeTitle">周五模式</strong>
+                  <span id="badgeDesc">待开启</span>
+                </div>
+                <div class="badge">
+                  <strong>小提醒</strong>
+                  <span>喝水 · 伸展 · 抬头看看天</span>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="messageBox" aria-label="周五祝福">
+                <p class="message" id="message">
+                  祝你今天的每一件小事都顺利：会议少一点，惊喜多一点，收工早一点。
+                </p>
+                <div class="ctaRow">
+                  <button class="primary" id="btnFriday">开启周五模式</button>
+                  <button class="ghost" id="btnNew">换一句祝福</button>
+                  <button id="btnCopy" title="复制祝福到剪贴板">复制祝福</button>
+                </div>
+                <p class="sub" id="copyHint" style="margin: 0">提示：点击“开启周五模式”会下彩纸。</p>
+              </div>
+            </div>
+
+            <aside class="panel" aria-label="小清单">
+              <h2>周五小清单</h2>
+              <p class="sub" style="margin-top: 0">
+                适合贴在桌面右上角的那种简单计划：做完就收工。
+              </p>
+              <div class="divider"></div>
+              <ul style="margin: 0; padding-left: 18px; color: rgba(255, 255, 255, 0.82); line-height: 1.9">
+                <li>把今天最重要的一件事收尾</li>
+                <li>给自己留 15 分钟整理与复盘</li>
+                <li>列一个“下周一优先级”清单（别让它在脑子里转）</li>
+                <li>下班后做一件让你放松的小事</li>
+              </ul>
+
+              <div class="divider"></div>
+              <p class="sub" style="margin: 0">
+                如果你需要一个理由：周五的意义就是提醒我们，生活不止待办清单。
+              </p>
+            </aside>
+          </div>
+
+          <footer>
+            <span>Made for Fridays · 本页无依赖，离线可用</span>
+            <span>
+              你也可以把它部署成静态站点（如 GitHub Pages / Nginx）。
+            </span>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      const weekdayCN = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+      const blessings = [
+        "祝你今天的每一件小事都顺利：会议少一点，惊喜多一点，收工早一点。",
+        "周五快乐：把难题留在今天，把轻松留给周末，把快乐留给自己。",
+        "愿你下班铃声一响，压力就自动下线；周末上线，心情满格。",
+        "今天是周五：效率拉满，烦恼减半，快乐翻倍。",
+        "祝你：消息都能秒回，问题都能秒解，快乐都能秒到。",
+        "周五快乐：把“差不多”变成“刚刚好”，把“将就”换成“讲究”。",
+        "愿你这周的努力，换来周末的松弛与安心。",
+        "今天只做三件事：把事做完、把人哄好、把自己照顾好。",
+        "周五快乐：把疲惫交给晚风，把热爱留在路上。",
+        "祝你今日诸事顺：开会有结论，沟通有共识，下班有去处。",
+      ];
+
+      function pad2(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function formatTime(d) {
+        return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+      }
+
+      function updateNow() {
+        const now = new Date();
+        const wd = now.getDay();
+        $("weekday").textContent = `${weekdayCN[wd]} · ${now.getFullYear()}-${pad2(
+          now.getMonth() + 1
+        )}-${pad2(now.getDate())}`;
+        $("time").textContent = formatTime(now);
+
+        const isFriday = wd === 5;
+        const title = isFriday ? "周五模式" : "周五预热";
+        const desc = isFriday ? "已就绪" : `距离周五还有 ${daysUntilFriday(wd)} 天`;
+        $("badgeTitle").textContent = title;
+        $("badgeDesc").textContent = desc;
+
+        $("subtitle").textContent = isFriday
+          ? "今天就是周五：请把快乐写进日程，把焦虑移出内存。"
+          : "还没到周五也没关系：先把快乐预加载，等周五一到就秒开。";
+      }
+
+      function daysUntilFriday(weekday) {
+        // 0..6 -> distance to 5
+        const target = 5;
+        return (target - weekday + 7) % 7 || 7;
+      }
+
+      function pickBlessing() {
+        const i = Math.floor(Math.random() * blessings.length);
+        return blessings[i];
+      }
+
+      function setMessage(text) {
+        $("message").textContent = text;
+      }
+
+      function makeConfetti(count = 90) {
+        const root = $("confetti");
+        root.innerHTML = "";
+
+        const colors = ["#a78bfa", "#22c55e", "#38bdf8", "#fb7185", "#fbbf24", "#f472b6", "#34d399"];
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement("div");
+          piece.className = "piece";
+          const w = 6 + Math.random() * 10;
+          const h = 10 + Math.random() * 14;
+          const x = Math.random() * 100;
+          const r = (Math.random() * 240 - 120).toFixed(1) + "deg";
+          const c = colors[Math.floor(Math.random() * colors.length)];
+          const t = (2.4 + Math.random() * 2.1).toFixed(2) + "s";
+          piece.style.setProperty("--w", w.toFixed(1) + "px");
+          piece.style.setProperty("--h", h.toFixed(1) + "px");
+          piece.style.setProperty("--x", x.toFixed(2) + "vw");
+          piece.style.setProperty("--r", r);
+          piece.style.setProperty("--c", c);
+          piece.style.setProperty("--t", t);
+          root.appendChild(piece);
+        }
+
+        window.setTimeout(() => {
+          root.innerHTML = "";
+        }, 4200);
+      }
+
+      async function copyMessage() {
+        const text = $("message").textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          $("copyHint").textContent = "已复制到剪贴板：去发给朋友/同事吧。";
+        } catch {
+          $("copyHint").textContent = "复制失败：你的浏览器可能不允许剪贴板访问。";
+        }
+      }
+
+      function enableFridayMode() {
+        setMessage(pickBlessing());
+        makeConfetti();
+        $("copyHint").textContent = "周五模式已开启：祝你快乐与松弛同时到达。";
+      }
+
+      $("btnFriday").addEventListener("click", enableFridayMode);
+      $("btnNew").addEventListener("click", () => {
+        setMessage(pickBlessing());
+        $("copyHint").textContent = "换好了：如果还不够，再换一句也行。";
+      });
+      $("btnCopy").addEventListener("click", copyMessage);
+
+      updateNow();
+      window.setInterval(updateNow, 1000);
+    </script>
+  </body>
+</html>
