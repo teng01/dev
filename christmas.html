@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>圣诞快乐</title>
+    <style>
+      :root {
+        color-scheme: light;
+        background-color: #050410;
+        font-family: "Noto Sans SC", "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at top, #5530ff 0%, #1a0837 40%, #050410 100%);
+        color: #fff;
+        overflow: hidden;
+        padding: 2rem;
+      }
+
+      .snow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          radial-gradient(circle, rgba(255, 255, 255, 0.9) 1px, transparent 1px);
+        background-size: 10px 10px;
+        animation: drift 18s linear infinite;
+        opacity: 0.75;
+      }
+
+      .snow:nth-child(2) {
+        background-size: 20px 20px;
+        animation-duration: 28s;
+        opacity: 0.5;
+      }
+
+      @keyframes drift {
+        from {
+          transform: translateY(-100%);
+        }
+        to {
+          transform: translateY(100%);
+        }
+      }
+
+      .card {
+        position: relative;
+        max-width: 600px;
+        width: 100%;
+        padding: 3rem;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(18px);
+        text-align: center;
+        box-shadow: 0 30px 60px rgba(7, 3, 20, 0.65);
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 4vw, 4rem);
+        letter-spacing: 0.2em;
+        margin-bottom: 1rem;
+      }
+
+      p {
+        color: #fdc4f1;
+        font-size: 1.125rem;
+        line-height: 1.8;
+        margin-bottom: 2.5rem;
+      }
+
+      .lights {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-bottom: 2rem;
+      }
+
+      .light {
+        width: 14px;
+        height: 40px;
+        border-radius: 999px;
+        margin: auto;
+        background: radial-gradient(circle, #fff 15%, transparent 70%);
+        box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+        animation: glow 1.4s ease-in-out infinite alternate;
+      }
+
+      .light:nth-child(odd) {
+        animation-delay: -0.4s;
+      }
+
+      .light:nth-child(3n) {
+        animation-delay: -0.8s;
+        background: radial-gradient(circle, #fcbf49 15%, transparent 70%);
+        box-shadow: 0 0 16px rgba(252, 191, 73, 0.8);
+      }
+
+      @keyframes glow {
+        from {
+          transform: scaleY(0.9);
+          opacity: 0.6;
+        }
+        to {
+          transform: scaleY(1.1);
+          opacity: 1;
+        }
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.85rem 1.8rem;
+        border-radius: 999px;
+        background: linear-gradient(120deg, #ff6ec4, #7873f5);
+        color: #fff;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        text-decoration: none;
+        box-shadow: 0 12px 30px rgba(248, 116, 255, 0.45);
+      }
+
+      .cta svg {
+        width: 1rem;
+        height: 1rem;
+        fill: currentColor;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="snow"></div>
+    <div class="snow"></div>
+    <div class="card">
+      <div class="lights">
+        <span class="light"></span>
+        <span class="light"></span>
+        <span class="light"></span>
+        <span class="light"></span>
+      </div>
+      <h1>圣诞快乐</h1>
+      <p>愿这个冬夜温暖你的心，愿所有的灯火照亮归途。一起放慢脚步，沐浴在暖色星光之下。</p>
+      <a class="cta" href="mailto:?subject=%E5%9C%A3%E8%AF%9E%E5%BF%AB%E4%B9%90&body=%E6%8F%90%E6%88%90%E4%B8%80%E4%B8%AA%E6%96%B0%E7%9A%84%E6%83%B3%E6%B3%95%EF%BC%81">
+        发送祝福
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M4 12h16M12 4l8 8-8 8"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </svg>
+      </a>
+    </div>
+  </body>
+</html>
