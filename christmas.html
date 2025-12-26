@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 圣诞快乐 Merry Christmas 🎄</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 雪花容器 */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            font-size: 1em;
+            text-shadow: 0 0 5px #fff;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* 主要内容 */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 标题 */
+        .title {
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 0 0 20px #ff6b6b, 0 0 40px #ff6b6b, 0 0 60px #ff6b6b;
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+            text-align: center;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px #ff6b6b, 0 0 40px #ff6b6b, 0 0 60px #ff6b6b;
+            }
+            to {
+                text-shadow: 0 0 30px #ffd93d, 0 0 60px #ffd93d, 0 0 90px #ffd93d;
+            }
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            color: #ffd93d;
+            margin-bottom: 40px;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 圣诞树 */
+        .tree-container {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .tree {
+            position: relative;
+            width: 0;
+            height: 0;
+        }
+
+        .tree-layer {
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-color: transparent transparent #228B22 transparent;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .tree-layer-1 {
+            border-width: 0 50px 80px 50px;
+            top: 0;
+        }
+
+        .tree-layer-2 {
+            border-width: 0 70px 100px 70px;
+            top: -30px;
+        }
+
+        .tree-layer-3 {
+            border-width: 0 90px 120px 90px;
+            top: -50px;
+        }
+
+        .trunk {
+            width: 40px;
+            height: 50px;
+            background: #8B4513;
+            margin: -50px auto 0;
+            border-radius: 0 0 5px 5px;
+        }
+
+        /* 星星 */
+        .star {
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            animation: twinkle 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+            to {
+                opacity: 0.7;
+                transform: translateX(-50%) scale(1.2);
+            }
+        }
+
+        /* 装饰球 */
+        .ornament {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            animation: swing 2s ease-in-out infinite;
+        }
+
+        @keyframes swing {
+            0%, 100% {
+                transform: rotate(-5deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        .ornament-1 { background: #ff6b6b; top: 50px; left: 30px; }
+        .ornament-2 { background: #ffd93d; top: 80px; left: -20px; }
+        .ornament-3 { background: #4ecdc4; top: 120px; left: 50px; }
+        .ornament-4 { background: #ff6b6b; top: 100px; left: -50px; }
+        .ornament-5 { background: #ffd93d; top: 160px; left: -10px; }
+        .ornament-6 { background: #4ecdc4; top: 180px; left: -70px; }
+        .ornament-7 { background: #ff6b6b; top: 150px; left: 70px; }
+        .ornament-8 { background: #ffd93d; top: 200px; left: 40px; }
+
+        /* 彩灯 */
+        .lights {
+            position: absolute;
+            top: 30px;
+            left: -100px;
+            width: 200px;
+        }
+
+        .light {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 5px;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        .light:nth-child(1) { background: #ff0000; animation-delay: 0s; }
+        .light:nth-child(2) { background: #00ff00; animation-delay: 0.2s; }
+        .light:nth-child(3) { background: #0000ff; animation-delay: 0.4s; }
+        .light:nth-child(4) { background: #ffff00; animation-delay: 0.6s; }
+        .light:nth-child(5) { background: #ff00ff; animation-delay: 0.8s; }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+                box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+            }
+            50% {
+                opacity: 0.5;
+                box-shadow: 0 0 5px currentColor;
+            }
+        }
+
+        /* 祝福语 */
+        .wishes {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px 50px;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .wishes p {
+            color: #fff;
+            font-size: 1.3rem;
+            line-height: 2;
+            text-align: center;
+        }
+
+        .wishes .emoji {
+            font-size: 1.5rem;
+        }
+
+        /* 礼物盒 */
+        .gifts {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .gift {
+            width: 60px;
+            height: 50px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            position: relative;
+            border-radius: 5px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .gift::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 100%;
+            background: #ffd93d;
+        }
+
+        .gift::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 15px;
+            background: #ffd93d;
+        }
+
+        .gift-bow {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+        }
+
+        .gift:nth-child(1) { animation-delay: 0s; }
+        .gift:nth-child(2) { 
+            background: linear-gradient(135deg, #27ae60, #1e8449);
+            animation-delay: 0.3s; 
+        }
+        .gift:nth-child(3) { 
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            animation-delay: 0.6s; 
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 底部装饰 */
+        .footer {
+            margin-top: 50px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .footer .hearts {
+            color: #ff6b6b;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1.5rem;
+            }
+            .wishes {
+                padding: 20px 30px;
+            }
+            .wishes p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 雪花 -->
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <div class="container">
+        <!-- 标题 -->
+        <h1 class="title">🎄 圣诞快乐 🎄</h1>
+        <h2 class="subtitle">✨ Merry Christmas ✨</h2>
+
+        <!-- 圣诞树 -->
+        <div class="tree-container">
+            <div class="star">⭐</div>
+            <div class="tree-layer tree-layer-1"></div>
+            <div class="tree-layer tree-layer-2"></div>
+            <div class="tree-layer tree-layer-3"></div>
+            <div class="trunk"></div>
+            
+            <!-- 装饰球 -->
+            <div class="ornament ornament-1"></div>
+            <div class="ornament ornament-2"></div>
+            <div class="ornament ornament-3"></div>
+            <div class="ornament ornament-4"></div>
+            <div class="ornament ornament-5"></div>
+            <div class="ornament ornament-6"></div>
+            <div class="ornament ornament-7"></div>
+            <div class="ornament ornament-8"></div>
+        </div>
+
+        <!-- 彩灯 -->
+        <div class="lights">
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+            <span class="light"></span>
+        </div>
+
+        <!-- 祝福语 -->
+        <div class="wishes">
+            <p><span class="emoji">🎅</span> 愿这个圣诞节充满温馨与欢乐 <span class="emoji">🎅</span></p>
+            <p><span class="emoji">🎁</span> 愿你收获满满的幸福与祝福 <span class="emoji">🎁</span></p>
+            <p><span class="emoji">❄️</span> 愿新的一年万事如意，平安喜乐 <span class="emoji">❄️</span></p>
+            <p><span class="emoji">🌟</span> Wishing you a magical Christmas! <span class="emoji">🌟</span></p>
+        </div>
+
+        <!-- 礼物 -->
+        <div class="gifts">
+            <div class="gift">
+                <span class="gift-bow">🎀</span>
+            </div>
+            <div class="gift">
+                <span class="gift-bow">🎀</span>
+            </div>
+            <div class="gift">
+                <span class="gift-bow">🎀</span>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            <p>Made with <span class="hearts">❤️</span> | 2024 圣诞节</p>
+        </div>
+    </div>
+
+    <script>
+        // 创建雪花
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeChars = ['❄', '❅', '❆', '✻', '✼', '❉', '✱'];
+            
+            for (let i = 0; i < 50; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.fontSize = (Math.random() * 1.5 + 0.5) + 'em';
+                snowflake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                snowflake.style.animationDelay = (Math.random() * 5) + 's';
+                snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+
+        // 页面加载时创建雪花
+        window.onload = createSnowflakes;
+
+        // 点击时增加雪花效果
+        document.addEventListener('click', function(e) {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeChars = ['❄', '❅', '❆', '✻', '✼'];
+            
+            for (let i = 0; i < 5; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+                snowflake.style.left = e.clientX + (Math.random() - 0.5) * 100 + 'px';
+                snowflake.style.top = e.clientY + 'px';
+                snowflake.style.fontSize = (Math.random() * 1 + 0.5) + 'em';
+                snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                snowflakesContainer.appendChild(snowflake);
+                
+                // 移除额外的雪花
+                setTimeout(() => {
+                    snowflake.remove();
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
