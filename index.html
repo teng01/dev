@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圣诞快乐 🎄</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        h1 {
+            font-size: 4em;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .christmas-tree {
+            font-size: 8em;
+            margin: 20px 0;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .message {
+            font-size: 1.5em;
+            color: #fff;
+            margin: 20px 0;
+            line-height: 1.8;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .wishes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px 30px;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1.2em;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        /* 雪花动画 */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            font-size: 1.5em;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.5),
+                             0 0 30px rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(255, 255, 255, 0.8),
+                             0 0 40px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .decorations {
+            font-size: 2em;
+            margin: 20px 0;
+            letter-spacing: 10px;
+        }
+
+        .year {
+            font-size: 1.3em;
+            color: #ffd700;
+            margin-top: 15px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            .christmas-tree {
+                font-size: 5em;
+            }
+            .message {
+                font-size: 1.2em;
+            }
+            .wish-card {
+                font-size: 1em;
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎅 圣诞快乐 🎅</h1>
+        <div class="christmas-tree">🎄</div>
+        <div class="decorations">✨ 🎁 ⭐ 🔔 ❄️</div>
+        <div class="message">
+            愿这个圣诞节带给你无尽的欢乐和温暖<br>
+            愿新的一年充满希望与美好<br>
+            祝你和家人幸福安康，万事如意！
+        </div>
+        <div class="year">🎊 2025年 🎊</div>
+        <div class="wishes">
+            <div class="wish-card">🎁 礼物满满</div>
+            <div class="wish-card">❤️ 幸福美满</div>
+            <div class="wish-card">🌟 心想事成</div>
+            <div class="wish-card">🎉 快乐无限</div>
+        </div>
+    </div>
+
+    <script>
+        // 创建雪花
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = '❄';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = Math.random() * 3 + 5 + 's';
+            snowflake.style.fontSize = Math.random() * 1 + 0.5 + 'em';
+            snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+            document.body.appendChild(snowflake);
+
+            // 雪花落下后移除
+            setTimeout(() => {
+                snowflake.remove();
+            }, 8000);
+        }
+
+        // 每300ms创建一个雪花
+        setInterval(createSnowflake, 300);
+
+        // 点击祝福卡片时的特效
+        document.querySelectorAll('.wish-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.background = 'rgba(255, 255, 255, 0.4)';
+                setTimeout(() => {
+                    this.style.background = 'rgba(255, 255, 255, 0.2)';
+                }, 300);
+            });
+        });
+
+        // 页面加载时的音乐提示（可选）
+        window.addEventListener('load', () => {
+            console.log('🎄 圣诞快乐！Merry Christmas! 🎄');
+        });
+    </script>
+</body>
+</html>
