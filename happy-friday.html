@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Friday! 🎉</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .message {
+            font-size: 1.5em;
+            margin: 30px 0;
+            line-height: 1.6;
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin: 20px;
+            display: inline-block;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .celebration {
+            margin-top: 40px;
+        }
+
+        .celebration span {
+            display: inline-block;
+            font-size: 2em;
+            margin: 0 10px;
+            animation: party 1s ease-in-out infinite;
+        }
+
+        @keyframes party {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .footer {
+            margin-top: 40px;
+            opacity: 0.8;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3em;
+            }
+
+            .message {
+                font-size: 1.2em;
+            }
+
+            .container {
+                padding: 20px;
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Happy Friday! 🎉</h1>
+
+        <div class="message">
+            <p>终于等到周五了！</p>
+            <p>这一周辛苦了，让我们一起庆祝这个美好的时刻！</p>
+        </div>
+
+        <div class="emoji">
+            🎊 ✨ 🎈 🎂 🍾
+        </div>
+
+        <div class="celebration">
+            <span>🎈</span>
+            <span>🎊</span>
+            <span>✨</span>
+            <span>🎂</span>
+            <span>🍾</span>
+            <span>🎉</span>
+        </div>
+
+        <div class="footer">
+            <p>愿这个周末充满快乐和放松！🌟</p>
+        </div>
+    </div>
+
+    <script>
+        // 添加一些动态效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const emojis = document.querySelectorAll('.celebration span');
+            emojis.forEach((emoji, index) => {
+                emoji.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            // 添加点击效果
+            document.body.addEventListener('click', function() {
+                const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                document.body.style.background = `linear-gradient(135deg, ${randomColor} 0%, #764ba2 100%)`;
+            });
+        });
+    </script>
+</body>
+</html>
